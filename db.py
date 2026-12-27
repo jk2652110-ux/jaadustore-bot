@@ -59,6 +59,19 @@ def init():
     c.commit()
 
 
+def seed_demo():
+    """First-run only: put a small demo catalog + keys so the shop is never empty."""
+    c = conn()
+    if c.execute("SELECT COUNT(*) FROM products").fetchone()[0]:
+        return
+    p1 = add_product("VIP Pass (1 Day)", 49, "1 din ka premium access. Instant delivery.")
+    p2 = add_product("VIP Pass (7 Days)", 249, "7 din ka premium access. Best value.")
+    p3 = add_product("Lifetime Key", 799, "Lifetime premium access, ek hi device.")
+    add_keys(p1, ["DEMO-KEY-1DAY-0001", "DEMO-KEY-1DAY-0002", "DEMO-KEY-1DAY-0003"])
+    add_keys(p2, ["DEMO-KEY-7DAY-0001", "DEMO-KEY-7DAY-0002"])
+    add_keys(p3, ["DEMO-KEY-LIFE-0001"])
+
+
 # ---------- users ----------
 def save_user(uid, username, name):
     c = conn()

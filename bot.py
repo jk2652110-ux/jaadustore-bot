@@ -616,6 +616,10 @@ def main():
     c = db.conn()
     c.execute("CREATE TABLE IF NOT EXISTS settings(key TEXT PRIMARY KEY, value TEXT)")
     c.commit()
+    if not c.execute("SELECT value FROM settings WHERE key='seeded'").fetchone():
+        db.seed_demo()
+        c.execute("INSERT INTO settings(key,value) VALUES('seeded','1')")
+        c.commit()
     threading.Thread(target=serve_health, daemon=True).start()
     log.info("bot starting, health on :%s", config.PORT)
     # clear webhook, then long-poll forever
